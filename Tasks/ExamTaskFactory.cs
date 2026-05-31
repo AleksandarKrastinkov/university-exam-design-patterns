@@ -4,11 +4,18 @@ namespace UniversityExam.Tasks;
 
 public class ExamTaskFactory
 {
-    public IExamTask Create(StudentType type) => type switch
+    public IExamTask Create(StudentType type)
     {
-        StudentType.Prodigy => new FunTask(),
-        StudentType.FitnessFreak => new IncomprehensibleTask(),
-        StudentType.Lucky => new EasyTask(),
-        _ => throw new ArgumentOutOfRangeException(nameof(type), type, "Непознат тип студент.")
-    };
+        switch (type)
+        {
+            case StudentType.Prodigy:
+                return new FunTask();
+            case StudentType.FitnessFreak:
+                return new IncomprehensibleTask();
+            case StudentType.Lucky:
+                return new EasyTask();
+            default:
+                throw new ArgumentException("Непознат тип студент.");
+        }
+    }
 }

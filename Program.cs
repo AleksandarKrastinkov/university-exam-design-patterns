@@ -5,7 +5,7 @@ using UniversityExam.Superpowers;
 
 namespace UniversityExam;
 
-public static class Program
+public class Program
 {
     public static void Main()
     {
@@ -15,14 +15,13 @@ public static class Program
         Console.WriteLine($"=== Контролно в \"{university.Name}\" ===");
         Console.WriteLine();
 
-        IStudent ivan = new SuperConcentration(
-            new Prodigy("Иван", new RunningAndJumping()));
+        Student ivanBase = new Student("Иван", StudentType.Prodigy, new RunningAndJumping());
+        IStudent ivan = new SuperConcentration(ivanBase);
 
-        IStudent mariya = new FastWriting(
-            new Telepathy(
-                new FitnessFreak("Мария", new Teleportation())));
+        Student mariyaBase = new Student("Мария", StudentType.FitnessFreak, new Teleportation());
+        IStudent mariya = new FastWriting(new Telepathy(mariyaBase));
 
-        IStudent georgi = new LuckyStudent("Георги", new SleepingOnBus());
+        IStudent georgi = new Student("Георги", StudentType.Lucky, new SleepingOnBus());
 
         IStudent[] students = { ivan, mariya, georgi };
         foreach (IStudent student in students)

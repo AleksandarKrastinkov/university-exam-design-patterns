@@ -4,21 +4,33 @@ namespace UniversityExam.Superpowers;
 
 public abstract class SuperpowerDecorator : IStudent
 {
-    private readonly IStudent inner;
+    private IStudent inner;
 
     protected SuperpowerDecorator(IStudent inner)
     {
         this.inner = inner;
+        Name = inner.Name;
+        Type = inner.Type;
     }
 
-    public string Name => inner.Name;
+    public string Name { get; }
 
-    public StudentType Type => inner.Type;
-
-    public string Arrive() => inner.Arrive();
+    public StudentType Type { get; }
 
     public abstract string Powers { get; }
 
-    protected string Combine(string power)
-        => string.IsNullOrEmpty(inner.Powers) ? power : $"{inner.Powers}, {power}";
+    public string Arrive()
+    {
+        return inner.Arrive();
+    }
+
+    protected string CombinePowers(string newPower)
+    {
+        if (string.IsNullOrEmpty(inner.Powers))
+        {
+            return newPower;
+        }
+
+        return inner.Powers + ", " + newPower;
+    }
 }

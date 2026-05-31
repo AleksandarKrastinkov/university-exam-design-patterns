@@ -3,38 +3,65 @@ using UniversityExam.Tasks;
 
 namespace UniversityExam.Institution;
 
-public sealed class University
+public class University
 {
-    private static readonly University instance = new();
+    private static University? instance;
 
-    private readonly ExamTaskFactory taskFactory = new();
+    private ExamTaskFactory taskFactory;
 
     private University()
     {
+        taskFactory = new ExamTaskFactory();
+        Name = "Единственият и неповторим Университет";
     }
 
-    public static University Instance => instance;
+    public static University Instance
+    {
+        get
+        {
+            if (instance == null)
+            {
+                instance = new University();
+            }
 
-    public string Name => "Единственият и неповторим Университет";
+            return instance;
+        }
+    }
+
+    public string Name { get; }
 
     public void ConductExam(IStudent student)
     {
         Console.WriteLine(student.Arrive());
-        Console.WriteLine($"Системата разпознава {student.Name} като {TypeName(student.Type)}.");
+
+        string typeName = GetTypeName(student.Type);
+        Console.WriteLine($"Системата разпознава {student.Name} като {typeName}.");
 
         IExamTask task = taskFactory.Create(student.Type);
         Console.WriteLine($"Назначена задача: {task.Title} — {task.Description}");
 
-        string powers = string.IsNullOrEmpty(student.Powers) ? "няма суперсили" : student.Powers;
+        string powers = student.Powers;
+        if (string.IsNullOrEmpty(powers))
+        {
+            powers = "няма суперсили";
+        }
+
         Console.WriteLine($"Суперсили по време на контролното: {powers}.");
         Console.WriteLine();
     }
 
-    private static string TypeName(StudentType type) => type switch
+    private string GetTypeName(StudentType type)
     {
-        StudentType.Prodigy => "вундеркинд",
-        StudentType.FitnessFreak => "фитнес маниак",
-        StudentType.Lucky => "късметлия",
-        _ => "непознат тип"
-    };
+        switch (type)
+        {
+            case StudentType.Prodigy:
+                return "вундеркинд";
+            case StudentType.FitnessFreak:
+                return "фитнес маниак";
+            case StudentType.Lucky:
+                return "късметлия";
+            default:
+                return "непознат тип";
+        }
+    }
 }

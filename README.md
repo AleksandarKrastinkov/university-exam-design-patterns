@@ -17,6 +17,10 @@
 
 ## Типове студенти и съответните задачи
 
+Студентът е един клас — `Students/Student.cs`. Типът му се пази в стойност от
+изброения тип `StudentType` (`Prodigy`, `FitnessFreak`, `Lucky`). Фабриката чете
+този тип и връща съответната задача:
+
 | Тип студент   | Получена задача  |
 |---------------|------------------|
 | вундеркинд    | забавна задача   |
@@ -48,9 +52,9 @@ dotnet run
 
 ```
 Program.cs                  входна точка, демонстрира всички шаблони
-Institution/                Singleton
-Tasks/                      Factory
-Superpowers/                Decorator
-Arrival/                    Strategy
-Students/                   модел на студента
+Institution/                Singleton (University)
+Tasks/                      Factory (ExamTaskFactory + трите задачи)
+Superpowers/                Decorator (SuperpowerDecorator + трите суперсили)
+Arrival/                    Strategy (IArrivalStrategy + трите стратегии)
+Students/                   модел на студента (Student, IStudent, StudentType)
 ```

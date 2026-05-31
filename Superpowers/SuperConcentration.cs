@@ -8,5 +8,11 @@ public class SuperConcentration : SuperpowerDecorator
     {
     }
 
-    public override string Powers => Combine("свръхконцентрация");
+    public override string Powers
+    {
+        get
+        {
+            return CombinePowers("свръхконцентрация");
+        }
+    }
 }

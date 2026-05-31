@@ -8,5 +8,11 @@ public class FastWriting : SuperpowerDecorator
     {
     }
 
-    public override string Powers => Combine("бързопис");
+    public override string Powers
+    {
+        get
+        {
+            return CombinePowers("бързопис");
+        }
+    }
 }

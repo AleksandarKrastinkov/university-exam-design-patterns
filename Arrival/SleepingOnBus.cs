@@ -3,5 +3,7 @@ namespace UniversityExam.Arrival;
 public class SleepingOnBus : IArrivalStrategy
 {
     public string Arrive(string studentName)
-        => $"{studentName} пристига в университета след дрямка в автобуса.";
+    {
+        return $"{studentName} пристига в университета след дрямка в автобуса.";
+    }
 }

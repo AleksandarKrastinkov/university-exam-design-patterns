@@ -8,5 +8,11 @@ public class Telepathy : SuperpowerDecorator
     {
     }
 
-    public override string Powers => Combine("телепатия");
+    public override string Powers
+    {
+        get
+        {
+            return CombinePowers("телепатия");
+        }
+    }
 }
